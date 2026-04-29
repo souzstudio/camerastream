@@ -10,5 +10,12 @@
     <array>
         <string>_camerastream._tcp</string>
     </array>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+        <string>processing</string>
+    </array>
+    <key>UIApplicationExitsOnSuspend</key>
+    <false/>
 </dict>
 </plist>
