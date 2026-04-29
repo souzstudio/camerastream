@@ -1,0 +1,21 @@
+РУЧНАЯ ЗАГРУЗКА НА GITHUB (если git тупит):
+
+1. Зайди на https://github.com/souzstudio/camerastream
+
+2. Нажми "Add file" → "Upload files"
+
+3. Перетащи эти файлы/папки:
+   - iOS/CameraStream/Managers/NetworkManager.swift
+   
+4. Commit changes
+
+Или проще:
+
+1. Скачай GitHub Desktop: https://desktop.github.com/
+2. File → Clone repository → souzstudio/camerastream
+3. Он сам все синхронизирует
+
+DESKTOP ПРИЛОЖЕНИЕ УЖЕ ГОТОВО:
+Desktop/CameraStreamDesktop/bin/Release/net8.0-windows/CameraStreamDesktop.exe
+
+Запускай и пользуйся!
