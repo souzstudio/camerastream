@@ -30,22 +30,23 @@ jobs:
           -scheme CameraStream \
           -configuration Release \
           -sdk iphonesimulator \
-          -derivedDataPath build \
-          build
+          -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+          clean build
     
-    - name: Create IPA-like package
+    - name: Create IPA package
       run: |
-        cd iOS/build/Build/Products/Release-iphonesimulator
-        mkdir -p Payload
-        cp -r CameraStream.app Payload/
-        zip -r CameraStream-Simulator.zip Payload
-        mv CameraStream-Simulator.zip ../../../../../../CameraStream-Simulator.ipa
+        cd iOS
+        mkdir -p build/Payload
+        find . -name "CameraStream.app" -path "*/Build/Products/*" -exec cp -R {} build/Payload/ \;
+        cd build
+        zip -r CameraStream-Simulator.ipa Payload
+        ls -la
     
     - name: Upload IPA
       uses: actions/upload-artifact@v3
       with:
         name: CameraStream-IPA-Simulator
-        path: iOS/CameraStream-Simulator.ipa
+        path: iOS/build/CameraStream-Simulator.ipa
         
     - name: Build Info
       run: |
