@@ -1,0 +1,57 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    
+    - name: Create build directory
+      run: mkdir -p iOS/build
+    
+    - name: Build for iOS Simulator (Test Build)
+      run: |
+        cd iOS
+        xcodebuild -project CameraStream.xcodeproj \
+          -scheme CameraStream \
+          -configuration Release \
+          -sdk iphonesimulator \
+          -derivedDataPath build \
+          build
+    
+    - name: Create IPA-like package
+      run: |
+        cd iOS/build/Build/Products/Release-iphonesimulator
+        mkdir -p Payload
+        cp -r CameraStream.app Payload/
+        zip -r CameraStream-Simulator.zip Payload
+        mv CameraStream-Simulator.zip ../../../../../../CameraStream-Simulator.ipa
+    
+    - name: Upload IPA
+      uses: actions/upload-artifact@v4
+      with:
+        name: CameraStream-IPA-Simulator
+        path: iOS/CameraStream-Simulator.ipa
+        
+    - name: Build Info
+      run: |
+        echo "✅ Build completed!"
+        echo "📱 This is a SIMULATOR build for testing"
+        echo "⚠️  For real device IPA, you need:"
+        echo "   - Apple Developer Account"
+        echo "   - Provisioning Profile"
+        echo "   - Code Signing Certificate"

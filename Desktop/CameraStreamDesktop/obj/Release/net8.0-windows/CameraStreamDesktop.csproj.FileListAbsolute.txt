@@ -1,0 +1,17 @@
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.csproj.AssemblyReference.cache
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.AssemblyInfoInputs.cache
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.AssemblyInfo.cs
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.csproj.CoreCompileInputs.cache
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\bin\Release\net8.0-windows\CameraStreamDesktop.exe
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\bin\Release\net8.0-windows\CameraStreamDesktop.deps.json
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\bin\Release\net8.0-windows\CameraStreamDesktop.runtimeconfig.json
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\bin\Release\net8.0-windows\CameraStreamDesktop.dll
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\bin\Release\net8.0-windows\CameraStreamDesktop.pdb
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\bin\Release\net8.0-windows\DirectShowLib.dll
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraSt.03ED7921.Up2Date
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.dll
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\refint\CameraStreamDesktop.dll
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.pdb
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\CameraStreamDesktop.genruntimeconfig.cache
+C:\Users\sidvog\Desktop\aipaviewstream\Desktop\CameraStreamDesktop\obj\Release\net8.0-windows\ref\CameraStreamDesktop.dll

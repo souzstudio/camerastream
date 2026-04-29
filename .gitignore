@@ -1,0 +1,23 @@
+# iOS
+iOS/build/
+iOS/*.xcarchive
+iOS/DerivedData/
+iOS/*.ipa
+iOS/.DS_Store
+iOS/Pods/
+iOS/*.xcworkspace
+
+# Desktop
+Desktop/bin/
+Desktop/obj/
+Desktop/publish/
+Desktop/.vs/
+Desktop/*.user
+
+# General
+.DS_Store
+*.log
+*.swp
+*~
+.vscode/
+.idea/
