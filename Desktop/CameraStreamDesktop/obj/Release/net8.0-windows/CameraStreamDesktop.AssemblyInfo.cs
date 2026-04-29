@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CameraStreamDesktop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fca9dca7c964f488f904648b943816f8940e7508")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38c2f42d6dca9dfa105c242a0df09d8dae905009")]
 [assembly: System.Reflection.AssemblyProductAttribute("CameraStreamDesktop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CameraStreamDesktop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

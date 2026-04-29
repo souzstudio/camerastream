@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Windows.Forms;
+using System.Diagnostics;
 
 namespace CameraStreamDesktop
 {
@@ -14,6 +15,11 @@ namespace CameraStreamDesktop
         private Thread listenerThread;
         private VirtualCamera virtualCamera;
         private Image currentFrame;
+        private Process iproxyProcess;
+        private int targetFPS = 30;
+        private float quality = 0.8f;
+        private bool mirrorImage = false;
+        private bool autoRotate = true;
 
         public MainForm()
         {
@@ -29,11 +35,10 @@ namespace CameraStreamDesktop
             this.BackColor = Color.Black;
             this.StartPosition = FormStartPosition.CenterScreen;
 
-            // Header Panel
             var headerPanel = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 60,
+                Height = 80,
                 BackColor = Color.FromArgb(20, 20, 20)
             };
 
@@ -56,10 +61,20 @@ namespace CameraStreamDesktop
                 AutoSize = true
             };
 
+            var usbStatusLabel = new Label
+            {
+                Name = "usbStatusLabel",
+                Text = "USB: Not connected",
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.Gray,
+                Location = new Point(20, 50),
+                AutoSize = true
+            };
+
             headerPanel.Controls.Add(titleLabel);
             headerPanel.Controls.Add(statusLabel);
+            headerPanel.Controls.Add(usbStatusLabel);
 
-            // Video Panel
             var videoPanel = new PictureBox
             {
                 Name = "videoPanel",
@@ -68,7 +83,6 @@ namespace CameraStreamDesktop
                 SizeMode = PictureBoxSizeMode.Zoom
             };
 
-            // Virtual Camera Button
             var vcamButton = new Button
             {
                 Text = "Start Virtual Camera",
@@ -82,14 +96,129 @@ namespace CameraStreamDesktop
             };
             vcamButton.Click += VcamButton_Click;
 
-            this.Controls.Add(headerPanel);
+            var usbButton = new Button
+            {
+                Text = "Enable USB Mode",
+                Name = "usbButton",
+                Size = new Size(200, 40),
+                Location = new Point(240, this.Height - 80),
+                BackColor = Color.FromArgb(50, 50, 50),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 10, FontStyle.Bold)
+            };
+            usbButton.Click += UsbButton_Click;
+
+            // Settings Panel
+            var settingsPanel = new Panel
+            {
+                Name = "settingsPanel",
+                Size = new Size(250, 300),
+                Location = new Point(this.Width - 270, 100),
+                BackColor = Color.FromArgb(30, 30, 30),
+                BorderStyle = BorderStyle.FixedSingle
+            };
+
+            var settingsTitle = new Label
+            {
+                Text = "Settings",
+                Font = new Font("Segoe UI", 14, FontStyle.Bold),
+                ForeColor = Color.White,
+                Location = new Point(10, 10),
+                AutoSize = true
+            };
+
+            var fpsLabel = new Label
+            {
+                Text = "FPS:",
+                ForeColor = Color.White,
+                Location = new Point(10, 50),
+                AutoSize = true
+            };
+
+            var fpsCombo = new ComboBox
+            {
+                Name = "fpsCombo",
+                Location = new Point(10, 70),
+                Width = 230,
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            fpsCombo.Items.AddRange(new object[] { "15 FPS", "30 FPS", "60 FPS" });
+            fpsCombo.SelectedIndex = 1;
+            fpsCombo.SelectedIndexChanged += (s, e) =>
+            {
+                targetFPS = fpsCombo.SelectedIndex == 0 ? 15 : fpsCombo.SelectedIndex == 1 ? 30 : 60;
+            };
+
+            var qualityLabel = new Label
+            {
+                Text = "Quality:",
+                ForeColor = Color.White,
+                Location = new Point(10, 110),
+                AutoSize = true
+            };
+
+            var qualityCombo = new ComboBox
+            {
+                Name = "qualityCombo",
+                Location = new Point(10, 130),
+                Width = 230,
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            qualityCombo.Items.AddRange(new object[] { "Low (0.5)", "Medium (0.7)", "High (0.8)", "Ultra (0.95)" });
+            qualityCombo.SelectedIndex = 2;
+            qualityCombo.SelectedIndexChanged += (s, e) =>
+            {
+                quality = qualityCombo.SelectedIndex == 0 ? 0.5f : 
+                          qualityCombo.SelectedIndex == 1 ? 0.7f : 
+                          qualityCombo.SelectedIndex == 2 ? 0.8f : 0.95f;
+            };
+
+            var mirrorCheck = new CheckBox
+            {
+                Name = "mirrorCheck",
+                Text = "Mirror Image",
+                ForeColor = Color.White,
+                Location = new Point(10, 170),
+                AutoSize = true
+            };
+            mirrorCheck.CheckedChanged += (s, e) => { mirrorImage = mirrorCheck.Checked; };
+
+            var rotateCheck = new CheckBox
+            {
+                Name = "rotateCheck",
+                Text = "Auto Rotate",
+                ForeColor = Color.White,
+                Location = new Point(10, 200),
+                AutoSize = true,
+                Checked = true
+            };
+            rotateCheck.CheckedChanged += (s, e) => { autoRotate = rotateCheck.Checked; };
+
+            settingsPanel.Controls.Add(settingsTitle);
+            settingsPanel.Controls.Add(fpsLabel);
+            settingsPanel.Controls.Add(fpsCombo);
+            settingsPanel.Controls.Add(qualityLabel);
+            settingsPanel.Controls.Add(qualityCombo);
+            settingsPanel.Controls.Add(mirrorCheck);
+            settingsPanel.Controls.Add(rotateCheck);
+
             this.Controls.Add(videoPanel);
+            this.Controls.Add(headerPanel);
+            this.Controls.Add(settingsPanel);
             this.Controls.Add(vcamButton);
+            this.Controls.Add(usbButton);
+            
+            settingsPanel.BringToFront();
 
             this.Resize += (s, e) =>
             {
                 statusLabel.Location = new Point(this.Width - 250, 20);
                 vcamButton.Location = new Point(20, this.Height - 80);
+                usbButton.Location = new Point(240, this.Height - 80);
+                var sp = this.Controls.Find("settingsPanel", true);
+                if (sp.Length > 0)
+                    sp[0].Location = new Point(this.Width - 270, 100);
             };
         }
 
@@ -227,9 +356,75 @@ namespace CameraStreamDesktop
             }
         }
 
+        private void UsbButton_Click(object sender, EventArgs e)
+        {
+            var button = sender as Button;
+            
+            if (iproxyProcess != null && !iproxyProcess.HasExited)
+            {
+                iproxyProcess.Kill();
+                iproxyProcess = null;
+                button.Text = "Enable USB Mode";
+                button.BackColor = Color.FromArgb(50, 50, 50);
+                UpdateUSBStatus("USB mode disabled", Color.Gray);
+                return;
+            }
+
+            try
+            {
+                iproxyProcess = new Process();
+                iproxyProcess.StartInfo.FileName = "iproxy";
+                iproxyProcess.StartInfo.Arguments = "8888 8888";
+                iproxyProcess.StartInfo.UseShellExecute = false;
+                iproxyProcess.StartInfo.CreateNoWindow = true;
+                iproxyProcess.Start();
+                
+                button.Text = "Disable USB Mode";
+                button.BackColor = Color.FromArgb(0, 150, 0);
+                UpdateUSBStatus("USB active - use 127.0.0.1 on iPhone", Color.LimeGreen);
+                
+                MessageBox.Show(
+                    "USB mode enabled!\n\n" +
+                    "On iPhone:\n" +
+                    "1. Server IP: 127.0.0.1\n" +
+                    "2. Select USB\n" +
+                    "3. Start Streaming",
+                    "USB Active",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch
+            {
+                MessageBox.Show(
+                    "iproxy not found!\n\n" +
+                    "Install: choco install libimobiledevice\n" +
+                    "Or use WiFi mode instead!",
+                    "USB Mode",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+        }
+
+        private void UpdateUSBStatus(string text, Color color)
+        {
+            if (InvokeRequired)
+            {
+                Invoke(new Action(() => UpdateUSBStatus(text, color)));
+                return;
+            }
+
+            var usbStatusLabel = this.Controls.Find("usbStatusLabel", true);
+            if (usbStatusLabel.Length > 0 && usbStatusLabel[0] is Label label)
+            {
+                label.Text = text;
+                label.ForeColor = color;
+            }
+        }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             virtualCamera?.Stop();
+            iproxyProcess?.Kill();
             client?.Close();
             server?.Stop();
             base.OnFormClosing(e);
