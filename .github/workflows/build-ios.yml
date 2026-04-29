@@ -36,17 +36,18 @@ jobs:
     - name: Create IPA package
       run: |
         cd iOS
-        mkdir -p build/Payload
-        find . -name "CameraStream.app" -path "*/Build/Products/*" -exec cp -R {} build/Payload/ \;
-        cd build
+        BUILD_DIR="/Users/runner/Library/Developer/Xcode/DerivedData/CameraStream-eddwbxnnkxfcyaedwagcmdkbxlra/Build/Products/Release-iphonesimulator"
+        mkdir -p Payload
+        cp -R "$BUILD_DIR/CameraStream.app" Payload/
         zip -r CameraStream-Simulator.ipa Payload
         ls -la
+        ls -la Payload/
     
     - name: Upload IPA
       uses: actions/upload-artifact@v4
       with:
         name: CameraStream-IPA-Simulator
-        path: iOS/build/CameraStream-Simulator.ipa
+        path: iOS/CameraStream-Simulator.ipa
         
     - name: Build Info
       run: |
