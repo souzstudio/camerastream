@@ -1,0 +1,19 @@
+Открой PowerShell или Git Bash в папке проекта и выполни:
+
+git push origin main
+
+Если попросит логин:
+Username: souzstudio
+Password: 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
+
+Или если не работает, попробуй:
+
+git remote set-url origin https://souzstudio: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@github.com/souzstudio/camerastream.git
+git push origin main
+
+Если всё равно не пушится - возможно токен невалидный или нет прав.
+Создай новый токен на GitHub:
+1. https://github.com/settings/tokens
+2. Generate new token (classic)
+3. Выбери repo права
+4. Скопируй новый токен
