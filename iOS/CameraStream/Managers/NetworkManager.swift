@@ -1,8 +1,6 @@
 import Foundation
 import Network
 import AVFoundation
-import CoreImage
-import UIKit
 
 class NetworkManager {
     private var listener: NWListener?
