@@ -10,22 +10,15 @@ class NetworkManager {
     private let port: NWEndpoint.Port = 8888
     
     func startServer(type: ConnectionType) {
-        let parameters = NWParameters.tcp
-        parameters.allowLocalEndpointReuse = true
-        
-        do {
-            listener = try NWListener(using: parameters, on: port)
-            
-            listener?.newConnectionHandler = { [weak self] newConnection in
-                self?.connection = newConnection
-                self?.setupConnection(newConnection)
-            }
-            
-            listener?.start(queue: .main)
-            print("Server started on port \(port)")
-        } catch {
-            print("Failed to start server: \(error)")
-        }
+        // Not used - client mode only
+    }
+    
+    func startClient(serverIP: String) {
+        let host = NWEndpoint.Host(serverIP)
+        connection = NWConnection(host: host, port: port, using: .tcp)
+        setupConnection(connection!)
+        connection?.start(queue: .main)
+        print("Connecting to \(serverIP):\(port)")
     }
     
     func stopServer() {

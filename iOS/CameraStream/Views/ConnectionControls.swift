@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ConnectionControls: View {
     @ObservedObject var streamManager: StreamManager
+    let serverIP: String
     
     var body: some View {
         VStack(spacing: 16) {
@@ -26,7 +27,7 @@ struct ConnectionControls: View {
             
             // Start/Stop Button
             Button(action: {
-                streamManager.toggleStreaming()
+                streamManager.toggleStreaming(serverIP: serverIP)
             }) {
                 Text(streamManager.isStreaming ? "Stop Streaming" : "Start Streaming")
                     .font(.system(size: 18, weight: .semibold))

@@ -42,17 +42,17 @@ class StreamManager: NSObject, ObservableObject {
         }
     }
     
-    func toggleStreaming() {
+    func toggleStreaming(serverIP: String) {
         if isStreaming {
             stopStreaming()
         } else {
-            startStreaming()
+            startStreaming(serverIP: serverIP)
         }
     }
     
-    func startStreaming() {
+    func startStreaming(serverIP: String) {
         captureSession?.startRunning()
-        networkManager?.startServer(type: connectionType)
+        networkManager?.startClient(serverIP: serverIP)
         isStreaming = true
         isConnected = true
     }
