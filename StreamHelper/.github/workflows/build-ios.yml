@@ -44,3 +44,4 @@ jobs:
         name: StreamHelper-IPA
         path: StreamHelper/iOS/build/*.ipa
         retention-days: 30
+        if-no-files-found: error
