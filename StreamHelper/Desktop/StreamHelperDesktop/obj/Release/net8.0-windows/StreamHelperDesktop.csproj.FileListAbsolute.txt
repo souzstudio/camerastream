@@ -1,0 +1,15 @@
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\bin\Release\net8.0-windows\StreamHelperDesktop.exe
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\bin\Release\net8.0-windows\StreamHelperDesktop.deps.json
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\bin\Release\net8.0-windows\StreamHelperDesktop.runtimeconfig.json
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\bin\Release\net8.0-windows\StreamHelperDesktop.dll
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\bin\Release\net8.0-windows\StreamHelperDesktop.pdb
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.AssemblyInfoInputs.cache
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.AssemblyInfo.cs
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.csproj.CoreCompileInputs.cache
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.sourcelink.json
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.dll
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\refint\StreamHelperDesktop.dll
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.pdb
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\StreamHelperDesktop.genruntimeconfig.cache
+C:\Users\sidvog\Desktop\aipaviewstream\StreamHelper\Desktop\StreamHelperDesktop\obj\Release\net8.0-windows\ref\StreamHelperDesktop.dll

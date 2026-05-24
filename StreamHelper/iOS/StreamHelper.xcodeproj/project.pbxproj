@@ -1,0 +1,16 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		2D1A1A1A2C1A1A1A1A1A1A1A /* StreamHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamHelperApp.swift; sourceTree = "<group>"; };
+		2D1A1A1B2C1A1A1A1A1A1A1B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		2D1A1A1C2C1A1A1A1A1A1A1C /* ScreenStreamManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenStreamManager.swift; sourceTree = "<group>"; };
+		2D1A1A1D2C1A1A1A1A1A1A1D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2D1A1A1E2C1A1A1A1A1A1A1E /* StreamHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StreamHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D1A1A1F2C1A1A1A1A1A1A1F /* StreamHelper */ = {isa = PBXGroup; children = (2D1A1A1A2C1A1A1A1A1A1A1A,2D1A1A1B2C1A1A1A1A1A1A1B,2D1A1A1C2C1A1A1A1A1A1A1C,2D1A1A1D2C1A1A1A1A1A1A1D,); path = StreamHelper; sourceTree = "<group>"; };
+	};
+	rootObject = 2D1A1A202C1A1A1A1A1A1A20 /* Project object */;
+}

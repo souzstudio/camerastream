@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "g9zJV+3C2hY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\sidvog\\Desktop\\aipaviewstream\\StreamHelper\\Desktop\\StreamHelperDesktop\\StreamHelperDesktop.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\sidvog\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.25\\microsoft.netcore.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\sidvog\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.25\\microsoft.windowsdesktop.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\sidvog\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.25\\microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\sidvog\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.25\\microsoft.netcore.app.host.win-x64.8.0.25.nupkg.sha512"
+  ],
+  "logs": []
+}

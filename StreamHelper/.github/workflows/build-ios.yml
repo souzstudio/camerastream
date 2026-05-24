@@ -1,0 +1,46 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'StreamHelper/iOS/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    
+    - name: Build Archive
+      working-directory: StreamHelper/iOS
+      run: |
+        xcodebuild -project StreamHelper.xcodeproj \
+          -scheme StreamHelper \
+          -configuration Release \
+          -archivePath ./build/StreamHelper.xcarchive \
+          -destination 'generic/platform=iOS' \
+          archive
+    
+    - name: Export IPA
+      working-directory: StreamHelper/iOS
+      run: |
+        xcodebuild -exportArchive \
+          -archivePath ./build/StreamHelper.xcarchive \
+          -exportPath ./build \
+          -exportOptionsPlist ExportOptions.plist
+    
+    - name: Upload IPA
+      uses: actions/upload-artifact@v4
+      with:
+        name: StreamHelper-IPA
+        path: StreamHelper/iOS/build/*.ipa
+        retention-days: 30
