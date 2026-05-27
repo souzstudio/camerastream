@@ -1,8 +1,8 @@
-name: Build iOS IPA
+name: Build StreamHelper iOS IPA
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
     paths:
       - 'StreamHelper/iOS/**'
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
     runs-on: macos-latest
     
     steps:
-    - name: Checkout
+    - name: Checkout code
       uses: actions/checkout@v4
     
     - name: Setup Xcode
@@ -20,28 +20,42 @@ jobs:
       with:
         xcode-version: latest-stable
     
-    - name: Build Archive
-      working-directory: StreamHelper/iOS
+    - name: Create build directory
+      run: mkdir -p StreamHelper/iOS/build
+    
+    - name: Build for iOS Device
       run: |
+        cd StreamHelper/iOS
         xcodebuild -project StreamHelper.xcodeproj \
           -scheme StreamHelper \
           -configuration Release \
-          -archivePath ./build/StreamHelper.xcarchive \
-          -destination 'generic/platform=iOS' \
-          archive
+          -sdk iphoneos \
+          CODE_SIGN_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO \
+          CODE_SIGNING_ALLOWED=NO \
+          clean build
     
-    - name: Export IPA
-      working-directory: StreamHelper/iOS
+    - name: Create IPA package
       run: |
-        xcodebuild -exportArchive \
-          -archivePath ./build/StreamHelper.xcarchive \
-          -exportPath ./build \
-          -exportOptionsPlist ExportOptions.plist
+        cd StreamHelper/iOS
+        BUILD_DIR=$(find ~/Library/Developer/Xcode/DerivedData -name "StreamHelper.app" -path "*/Build/Products/Release-iphoneos/*" | head -1 | xargs dirname)
+        mkdir -p Payload
+        cp -R "$BUILD_DIR/StreamHelper.app" Payload/
+        zip -r StreamHelper.ipa Payload
+        ls -la
+        ls -la Payload/
     
     - name: Upload IPA
       uses: actions/upload-artifact@v4
       with:
         name: StreamHelper-IPA
-        path: StreamHelper/iOS/build/*.ipa
-        retention-days: 30
-        if-no-files-found: error
+        path: StreamHelper/iOS/StreamHelper.ipa
+        
+    - name: Build Info
+      run: |
+        echo "✅ Build completed!"
+        echo "📱 This IPA is UNSIGNED - you need to sign it yourself"
+        echo "⚠️  To install on iPhone:"
+        echo "   1. Download IPA"
+        echo "   2. Sign with your certificate using Xcode or AltStore"
+        echo "   3. Install on device"
